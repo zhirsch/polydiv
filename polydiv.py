@@ -1,12 +1,23 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 
 import sys
 
+import colorama
 from ortools.init.python import init
 from ortools.linear_solver import pywraplp
 
 
-LETTERS = "abcdefghijklmnopqrstuvwxyz"
+COLORS = {
+    "a": colorama.Back.RED,
+    "b": colorama.Back.GREEN,
+    "c": colorama.Back.YELLOW,
+    "d": colorama.Back.BLUE,
+    "e": colorama.Back.MAGENTA,
+    "f": colorama.Back.CYAN,
+    "g": colorama.Back.WHITE,
+}
+
+LETTERS = list(COLORS)
 
 
 def i3_polyomino():
@@ -294,7 +305,12 @@ def is_divisible(shape, polyomino):
         return make_solution(shape, polyomino, indicators)
 
 
+def with_color(ch):
+    return COLORS.get(ch, "") + ch + colorama.Style.RESET_ALL
+
+
 def main(args):
+    colorama.init()
     shape = read_shape()
     for name, polyomino in POLYOMINOS.items():
         solution = is_divisible(shape, polyomino)
@@ -302,7 +318,7 @@ def main(args):
             print(name)
             for r in range(len(shape)):
                 for c in range(len(shape[r])):
-                    print(solution[r][c], end="")
+                    print(with_color(solution[r][c]), end="")
                 print()
             print()
 
